@@ -33,21 +33,26 @@ function loadJasmine({ files = [], filter } = {}) {
     projectBaseDir: config.root,
   });
 
-  runner.loadConfig({
-    failSpecWithNoExpectations: false,
-    jsLoader: 'require',
-    spec_dir: path.basename(config.test),
-    spec_files: [
-      '**/*-spec.js',
-      '**/*.spec.js',
-    ],
-    helpers: [
-      'helpers/**/*.js',
-    ],
-  });
-
   runner.exitOnCompletion = false;
-  return () => runner.execute(files, filter);
+
+  return async () => {
+    await runner.loadConfig({
+      env: {
+        failSpecWithNoExpectations: false,
+      },
+      loader: path.join(__dirname, 'jasmine-loader.js'),
+      spec_dir: path.basename(config.test),
+      spec_files: [
+        '**/*-spec.js',
+        '**/*.spec.js',
+      ],
+      helpers: [
+        'helpers/**/*.js',
+      ],
+    });
+
+    return runner.execute(files, filter);
+  };
 }
 
 function deleteRequireCache() {
