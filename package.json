@@ -48,7 +48,7 @@
     "spdx-satisfies": "^5.0.1"
   },
   "devDependencies": {
-    "@babel/core": "7.29.13",
+    "@babel/core": "7.29.16",
     "@babel/preset-env": "7.29.14",
     "@babel/register": "7.29.13",
     "@rollup/plugin-babel": "7.2.0",
