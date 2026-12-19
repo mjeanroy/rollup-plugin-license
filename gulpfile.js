@@ -35,7 +35,6 @@ const build = require('./scripts/build');
 const watch = require('./scripts/watch');
 const test = require('./scripts/test');
 const release = require('./scripts/release');
-const changelog = require('./scripts/changelog');
 
 // Chained tasks (build, test, release) always lint the whole project: `--file` only restricts
 // the standalone `lint` task.
@@ -51,7 +50,6 @@ module.exports = {
   'test': gulp.series(pretest, test.test),
   'test:unit': test.test,
   'tdd': gulp.series(pretest, test.tdd),
-  'changelog': changelog,
   'release:patch': gulp.series(prerelease, release.patch),
   'release:minor': gulp.series(prerelease, release.minor),
   'release:major': gulp.series(prerelease, release.major),
