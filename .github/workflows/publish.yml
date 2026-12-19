@@ -37,13 +37,15 @@ on:
         type: boolean
         default: true
 
-permissions:
-  id-token: write  # Required for OIDC
-  contents: read
+permissions: {}
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    environment: publish
+    permissions:
+      contents: read
+      id-token: write  # Required for OIDC
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         name: Checkout
@@ -68,13 +70,16 @@ jobs:
           git fetch --prune --unshallow --tags
           git tag --list --sort=committerdate
       - name: Checkout tag
-        run: git checkout "${VERSION}"
+        run: |
+          [[ "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Invalid version: $VERSION (expected vX.Y.Z)"; exit 1; }
+          git checkout "refs/tags/${VERSION}"
+          test -f dist/index.js || { echo "dist/index.js is missing in ${VERSION}"; exit 1; }
+          PKG_VERSION="v$(node -p "require('./package.json').version")"
+          [ "$PKG_VERSION" = "$VERSION" ] || { echo "package.json version ($PKG_VERSION) does not match ${VERSION}"; exit 1; }
         env:
           VERSION: ${{ inputs.version }}
-      - name: pnpm install
-        run: pnpm install
       - name: Publish (test)
-        run: pnpm publish --dry-run --no-git-checks
-      - name: Publish
+        run: pnpm stage publish --dry-run --no-git-checks --ignore-scripts
+      - name: Publish (staged)
         if: inputs.dry_run == false
-        run: pnpm publish --no-git-checks --provenance
+        run: pnpm stage publish --no-git-checks --ignore-scripts --provenance
