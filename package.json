@@ -68,7 +68,7 @@
     "jasmine": "7.1.0",
     "jasmine-core": "7.1.0",
     "prettier": "3.10.3",
-    "rimraf": "6.1.5",
+    "rimraf": "6.1.6",
     "rollup": "5.0.1",
     "rollup-plugin-prettier": "4.3.0",
     "rollup-plugin-strip-banner": "3.2.0",
