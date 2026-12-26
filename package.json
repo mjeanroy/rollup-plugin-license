@@ -70,7 +70,7 @@
     "prettier": "3.10.3",
     "rimraf": "6.1.5",
     "rollup": "5.0.1",
-    "rollup-plugin-prettier": "4.2.0",
+    "rollup-plugin-prettier": "4.3.0",
     "rollup-plugin-strip-banner": "3.2.0",
     "tmp": "0.2.7",
     "typescript": "6.0.3"
